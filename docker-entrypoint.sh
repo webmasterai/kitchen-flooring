@@ -3,8 +3,8 @@ set -e
 
 echo "[Docker Entrypoint] Preparing Kitchen & Flooring Depot container..."
 
-# 1. Ensure required persistent directories exist
-mkdir -p /app/data/enquiries /app/data/drafts /app/data/backups
+# 1. Ensure required persistent directories exist (create only; never wipe)
+mkdir -p /app/data/enquiries /app/data/drafts /app/data/backups /app/data/private-uploads /app/data/sessions
 mkdir -p /app/content
 mkdir -p /app/public/media/uploads
 

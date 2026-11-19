@@ -32,9 +32,9 @@
     "ctaLabel": "Explore Cabinets",
     "ctaHref": "#styles",
     "image": {
-      "src": "/media/gallery/Jeff2-scaled-qrha9z4ool25y1sz8phe1hhazocoglfiyb0pufpnxs.jpg",
-      "alt": "Custom white shaker kitchen cabinetry with recessed panels and modern hardware",
-      "objectPosition": "center 50%"
+      "src": "/media/cabinets/sunlit-charcoal-kitchen-oak-island.webp",
+      "alt": "Custom kitchen cabinetry installation featuring matte charcoal perimeter cabinets and natural white oak island with marble waterfall",
+      "objectPosition": "center 45%"
     }
   },
   "benefits": [
@@ -94,9 +94,9 @@
         "title": "Natural Wood",
         "href": "/gallery?category=cabinets",
         "image": {
-          "src": "/media/gallery/kyle-head-364351-unsplash-1-qqt0i57rrmed1n5k792fgr6ev050b2ynuec3ipl4s0.jpg",
-          "alt": "Kitchen with wood and painted cabinetry around an island — inspiration photography",
-          "objectPosition": "28% 58%"
+          "src": "/media/cabinets/contemporary-walnut-slab-kitchen.webp",
+          "alt": "Warm natural walnut slab kitchen cabinetry with marble waterfall island and brass pendants",
+          "objectPosition": "center 45%"
         },
         "detail": {
           "heading": "Warm wood character",
@@ -110,10 +110,9 @@
     "headingLine2": "work harder.",
     "body": "Thoughtful storage solutions keep your kitchen organized and within reach — from deep drawers and pullouts to custom inserts that make the most of every space.",
     "image": {
-      "src": "/media/services/e131a664-dc87-45fe-b016-b5174ae319f6-1-qrtm8riqi71u6ne0q4bu85f40ej7ar952l4r8bapag.jpeg",
-      "alt": "Custom kitchen cabinetry detail and craftsmanship from Kitchen & Flooring Depot",
-      "objectPosition": "center 45%",
-      "sourceUrl": "https://website.kitchenflooringdepot.com/wp-content/uploads/2024/07/e131a664-dc87-45fe-b016-b5174ae319f6-1.jpeg"
+      "src": "/media/cabinets/storage/white-oak-drawers-brass-pulls.webp",
+      "alt": "Custom natural white oak kitchen base drawers with brushed brass hardware, full-extension glides, and calacatta marble countertop",
+      "objectPosition": "center 45%"
     },
     "missingAssetsNote": ""
   },

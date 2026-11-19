@@ -22,6 +22,7 @@ export type EnquiryRecord = {
   name?: string;
   email?: string;
   phone?: string;
+  service?: string;
   serviceInterest?: string;
   timeline?: string;
   budget?: string;
@@ -48,6 +49,13 @@ export async function persistEnquiry(
     notificationStatus: "pending",
     payload,
     meta,
+    name: payload.name,
+    email: payload.email,
+    phone: payload.phone,
+    service: payload.service,
+    serviceInterest: payload.service,
+    budget: payload.budget,
+    projectDescription: payload.message,
   };
 
   const dir = dataDir();
@@ -100,20 +108,24 @@ export async function listEnquiries(
   searchQuery?: string,
 ): Promise<EnquiryRecord[]> {
   const dir = dataDir();
-  if (!existsSync(dir)) return [];
-  const files = await readdir(dir);
+  if (!existsSync(/* turbopackIgnore: true */ dir)) return [];
+  const files = await readdir(/* turbopackIgnore: true */ dir);
   const jsonFiles = files.filter((f) => f.endsWith(".json"));
 
   const records: EnquiryRecord[] = [];
   for (const f of jsonFiles) {
     try {
-      const raw = await readFile(path.join(dir, f), "utf8");
+      const raw = await readFile(
+        /* turbopackIgnore: true */ path.join(/* turbopackIgnore: true */ dir, f),
+        "utf8",
+      );
       const record = JSON.parse(raw) as EnquiryRecord;
       if (!record.status) record.status = "New";
       if (record.payload) {
         record.name = record.name || record.payload.name;
         record.email = record.email || record.payload.email;
         record.phone = record.phone || record.payload.phone;
+        record.service = record.service || record.payload.service || record.serviceInterest;
         record.serviceInterest = record.serviceInterest || record.payload.service;
         record.budget = record.budget || record.payload.budget;
         record.projectDescription = record.projectDescription || record.payload.message;

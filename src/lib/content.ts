@@ -1,4 +1,4 @@
-declare const __non_webpack_require__: ((id: string) => any) | undefined;
+declare const __non_webpack_require__: ((id: string) => unknown) | undefined;
 
 import site from "../../content/site.json";
 import home from "../../content/home.json";
@@ -9,6 +9,8 @@ import gallery from "../../content/gallery.json";
 import about from "../../content/pages/about.json";
 import faq from "../../content/pages/faq.json";
 import privacy from "../../content/pages/privacy.json";
+import terms from "../../content/pages/terms.json";
+import accessibility from "../../content/pages/accessibility.json";
 import contact from "../../content/pages/contact.json";
 import kitchenRemodel from "../../content/pages/kitchen-remodel.json";
 import portfolio from "../../content/pages/portfolio.json";
@@ -73,7 +75,7 @@ function getLiveContentSync<T>(moduleKey: string, fallback: T): T {
 function createLiveProxy<T extends object>(moduleKey: string, fallback: T): T {
   const isArray = Array.isArray(fallback);
   return new Proxy(fallback, {
-    get(target, prop, receiver) {
+    get(_target, prop, _receiver) {
       const data = typeof window === "undefined" ? getLiveContentSync(moduleKey, fallback) : fallback;
       if (isArray && Array.isArray(data)) {
         if (prop === "length") return data.length;
@@ -85,15 +87,15 @@ function createLiveProxy<T extends object>(moduleKey: string, fallback: T): T {
       }
       return Reflect.get(data as object, prop);
     },
-    has(target, prop) {
+    has(_target, prop) {
       const data = typeof window === "undefined" ? getLiveContentSync(moduleKey, fallback) : fallback;
       return prop in data;
     },
-    ownKeys(target) {
+    ownKeys(_target) {
       const data = typeof window === "undefined" ? getLiveContentSync(moduleKey, fallback) : fallback;
       return Reflect.ownKeys(data as object);
     },
-    getOwnPropertyDescriptor(target, prop) {
+    getOwnPropertyDescriptor(_target, prop) {
       const data = typeof window === "undefined" ? getLiveContentSync(moduleKey, fallback) : fallback;
       return Reflect.getOwnPropertyDescriptor(data as object, prop);
     },
@@ -102,7 +104,7 @@ function createLiveProxy<T extends object>(moduleKey: string, fallback: T): T {
 
 function createDerivedArrayProxy<T>(getArr: () => T[]): T[] {
   return new Proxy([] as T[], {
-    get(target, prop, receiver) {
+    get(_target, prop, _receiver) {
       const arr = getArr();
       if (prop === "length") return arr.length;
       if (typeof prop === "string" && !isNaN(Number(prop))) return arr[Number(prop)];
@@ -111,13 +113,13 @@ function createDerivedArrayProxy<T>(getArr: () => T[]): T[] {
       if (typeof val === "function") return val.bind(arr);
       return val;
     },
-    has(target, prop) {
+    has(_target, prop) {
       return prop in getArr();
     },
-    ownKeys(target) {
+    ownKeys(_target) {
       return Reflect.ownKeys(getArr());
     },
-    getOwnPropertyDescriptor(target, prop) {
+    getOwnPropertyDescriptor(_target, prop) {
       return Reflect.getOwnPropertyDescriptor(getArr(), prop);
     },
   });
@@ -132,6 +134,8 @@ export const galleryContent = createLiveProxy("gallery", gallery);
 export const aboutPage = createLiveProxy("pages/about", about);
 export const faqPage = createLiveProxy("pages/faq", faq);
 export const privacyPage = createLiveProxy("pages/privacy", privacy);
+export const termsPage = createLiveProxy("pages/terms", terms);
+export const accessibilityPage = createLiveProxy("pages/accessibility", accessibility);
 export const contactPage = createLiveProxy("pages/contact", contact);
 export const kitchenRemodelPage = createLiveProxy("pages/kitchen-remodel", kitchenRemodel);
 export const portfolioPage = createLiveProxy("pages/portfolio", portfolio);

@@ -38,6 +38,8 @@ COPY --from=builder /app/.next/static ./.next/static
 # Keep a pristine copy of published content for initial volume seeding
 COPY --from=builder /app/content ./content-init
 COPY --from=builder /app/scripts ./scripts
+# SQL migrations must be present at runtime for ensurePgInitialized / db:migrate
+COPY --from=builder /app/migrations ./migrations
 
 # Copy entrypoint script and ensure executable permissions
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh

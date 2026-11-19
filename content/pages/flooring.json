@@ -32,9 +32,9 @@
     "ctaLabel": "Explore Flooring",
     "ctaHref": "#options",
     "image": {
-      "src": "/media/services/laminate-vs-vinyl-feature-pic-1_2048x.webp",
-      "alt": "Open kitchen with wide wood-look plank flooring and natural wood island cabinets",
-      "objectPosition": "62% 55%"
+      "src": "/media/flooring/sunlit-oak-flooring-living-room.webp",
+      "alt": "Wide-plank natural European white oak hardwood flooring with matte finish in an elegant sunlit living room",
+      "objectPosition": "center 65%"
     }
   },
   "benefits": [
@@ -68,9 +68,9 @@
         "body": "Timeless beauty with lasting character and warmth.",
         "href": "/flooring/hardwood",
         "image": {
-          "src": "/media/gallery/flora2-1-qrha893c5ip8nsb3ayo0gx4vs8ugckl8pryo669n5s.jpg",
-          "alt": "Warm hardwood flooring through an open living and kitchen space",
-          "objectPosition": "center 70%"
+          "src": "/media/flooring/sunlit-oak-flooring-living-room.webp",
+          "alt": "Warm natural European white oak hardwood flooring through an elegant living space",
+          "objectPosition": "center 60%"
         },
         "detail": {
           "heading": "Hardwood floors",
@@ -129,9 +129,9 @@
     "headingLine2": "Comfort you live with.",
     "body": "We help you choose flooring based on the rooms you use most, how your household lives day to day, and the budget that fits your project.",
     "image": {
-      "src": "/media/gallery/flora2-1-qrha893c5ip8nsb3ayo0gx4vs8ugckl8pryo669n5s.jpg",
-      "alt": "Hardwood flooring detail in a bright living space near a kitchen island",
-      "objectPosition": "70% 80%"
+      "src": "/media/flooring/sunlit-oak-flooring-living-room.webp",
+      "alt": "Hardwood flooring detail and natural wood texture in a sunlit open living room",
+      "objectPosition": "center 60%"
     },
     "points": [
       {

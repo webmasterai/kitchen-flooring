@@ -7,8 +7,8 @@
     "shortDescription": "Stylish, durable cabinetry to fit your space and style.",
     "cardDescription": "Stylish, durable cabinetry to fit your space and style.",
     "summary": "Upgrade your kitchen with our premium cabinet services. We offer expert design, high-quality materials, and flawless installation to transform your kitchen into a functional and stylish space.",
-    "heroImage": "/media/services/Photo12-1920w-2.jpg",
-    "cardImage": "/media/services/Photo12-1920w-2.jpg",
+    "heroImage": "/media/cabinets/sunlit-charcoal-kitchen-oak-island.webp",
+    "cardImage": "/media/cabinets/sunlit-charcoal-kitchen-oak-island.webp",
     "sourceUrl": "https://website.kitchenflooringdepot.com/cabinets/",
     "features": [
       {
@@ -30,8 +30,8 @@
     "shortDescription": "Beautiful, long-lasting flooring for every room in your home.",
     "cardDescription": "Beautiful, long-lasting flooring for every room in your home.",
     "summary": "Transform your space with our exceptional flooring solutions. We provide expert design, premium materials, and professional installation to create beautiful, durable floors that enhance any room.",
-    "heroImage": "/media/services/laminate-vs-vinyl-feature-pic-1_2048x.webp",
-    "cardImage": "/media/services/laminate-vs-vinyl-feature-pic-1_2048x.webp",
+    "heroImage": "/media/flooring/sunlit-oak-flooring-living-room.webp",
+    "cardImage": "/media/flooring/sunlit-oak-flooring-living-room.webp",
     "sourceUrl": "https://website.kitchenflooringdepot.com/flooring/",
     "intro": "We offer exceptional hardwood, tile, laminate, and vinyl base installations at excellent prices.",
     "types": [
@@ -47,7 +47,7 @@
         "slug": "hardwood",
         "name": "Hardwood Floor",
         "description": "With our wide selection, you’ll have no problem finding the exotic hardwood floors you’ve dreamed of. We ensure your satisfaction with all materials and installation, providing you with peace of mind.",
-        "image": "/media/services/leo-kitchor-home4-banner4-img2.jpg"
+        "image": "/media/flooring/sunlit-oak-flooring-living-room.webp"
       },
       {
         "id": "laminates-vinyl",
@@ -67,8 +67,8 @@
     "shortDescription": "Premium countertops that combine beauty and performance.",
     "cardDescription": "Premium countertops that combine beauty and performance.",
     "summary": "Elevate your kitchen with our premium countertops, designed to combine elegance with durability. Crafted from high-quality materials like granite, quartz, and marble, our countertops offer a sleek, modern look while standing up to daily wear and tear.",
-    "heroImage": "/media/services/c96f081c-3d94-4c25-b210-fdd92b9f619e_KitchenFusionStone-1024x896.jpg",
-    "cardImage": "/media/services/c96f081c-3d94-4c25-b210-fdd92b9f619e_KitchenFusionStone-1024x896.jpg",
+    "heroImage": "/media/countertops/ivory-marble-waterfall-island.webp",
+    "cardImage": "/media/countertops/ivory-marble-waterfall-island.webp",
     "sourceUrl": "https://website.kitchenflooringdepot.com/countertops/",
     "features": [
       {
@@ -99,8 +99,8 @@
     "shortDescription": "Functional, elegant vanities that elevate your bathroom.",
     "cardDescription": "Functional, elegant vanities that elevate your bathroom.",
     "summary": "Bathroom vanities blend style and functionality, transforming any bathroom into a sanctuary of comfort and elegance. Discover the perfect combination of form and function with our exquisite collection.",
-    "heroImage": "/media/services/vanity-10-qrppq3nm0xstzexbiywyhron1mr3uv02dltrhjz0y0.png",
-    "cardImage": "/media/services/vanity-9-qrppq7f7x6tt7em56oc3akh68lpah3kxcv3wgs36vk.jpg",
+    "heroImage": "/media/vanities/contemporary-walnut-floating-vanity.webp",
+    "cardImage": "/media/vanities/contemporary-walnut-floating-vanity.webp",
     "sourceUrl": "https://website.kitchenflooringdepot.com/bathroom-vanities/",
     "pricingNote": "Request a quote — pricing is not published on the source site. Vanity photos are showcase imagery from the source gallery, not inventoried product SKUs."
   },
@@ -112,8 +112,8 @@
     "shortDescription": "Complete kitchen remodeling from design to installation.",
     "cardDescription": "Complete kitchen remodeling from design to installation.",
     "summary": "Kitchen & Flooring Depot is a kitchen remodeling company in Newington, CT, helping homeowners turn outdated kitchens into spaces that work and look great. As custom kitchen remodelers, we handle design, cabinets, countertops, flooring and installation.",
-    "heroImage": "/media/services/3bb437a5e748087f10a451927ead9a61bb31852d_hero-image-1.jpg",
-    "cardImage": "/media/services/urban-crush-1024x832.jpg",
+    "heroImage": "/media/services/sunlit-white-kitchen-marble-island.webp",
+    "cardImage": "/media/services/sunlit-white-kitchen-marble-island.webp",
     "sourceUrl": "https://website.kitchenflooringdepot.com/kitchen-remodel/",
     "sections": [
       {

@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kfd-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kfd_assistant}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be provided via environment or --env-file}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - kfd_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  kfd_postgres_data:

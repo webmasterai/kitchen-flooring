@@ -1,0 +1,200 @@
+[
+  {
+    "id": "site_showroom_facts",
+    "sourceId": "site_settings",
+    "sourceType": "site",
+    "title": "Newington Showroom Location, Hours & Service Area",
+    "urlPath": "/contact",
+    "chunkIndex": 0,
+    "content": "Kitchen & Flooring Depot operates a premier showroom located at 2434 Berlin Turnpike #7, Newington, CT 06111. Phone: (860) 757-3330 | Email: hr@kitchenflooringdepot.com. Operating schedule: We Are Open 7 Days A Week (Exact daily hours are not published on the source site; confirm when booking.). Primary service area: Central Connecticut and Greater Hartford (Newington, West Hartford, Farmington, Glastonbury, Berlin, Wethersfield, New Britain, Rocky Hill, and surrounding CT communities). Showroom consultations allow customers to review physical stone slabs, cabinet displays, and flooring samples in person. Free in-store estimates are available.",
+    "contentHash": "c775682653e2c84a",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "address": "2434 Berlin Turnpike #7, Newington, CT 06111"
+    }
+  },
+  {
+    "id": "service_countertops_guide",
+    "sourceId": "services/countertops",
+    "sourceType": "service",
+    "title": "Countertop Materials: Quartz vs. Granite vs. Marble Comparison",
+    "urlPath": "/countertops",
+    "chunkIndex": 0,
+    "content": "From classic to contemporary, we help you find the perfect countertop to fit your style, your home and the way you live. Available materials include Quartz, Granite, and Marble fabricated by expert craftsmen. Quartz Countertops: Engineered stone combining natural quartz with durable resins. 100% non-porous, stain-resistant, requires no sealing, and offers consistent contemporary veining patterns. Ideal for busy kitchens and bathrooms. Granite Countertops: 100% natural quarried stone. Excellent high-heat tolerance (can accept hot pans directly with care), unique organic veining where no two slabs are identical. Requires annual protective sealing. Marble Countertops: Luxurious natural stone with iconic veining. Highly heat-resistant, softer surface that develops a natural patina over time. Best suited for elegant kitchens, bathrooms, and baking stations. Pricing & Quotes: Flat online prices are not published because every countertop project depends on square footage, slab grade, cutouts, edge detail, and demolition/prep. Free laser measurements and written estimates are provided.",
+    "contentHash": "9c5392eb07840d82",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "materials": [
+        "Quartz",
+        "Granite",
+        "Marble"
+      ]
+    }
+  },
+  {
+    "id": "service_cabinets_guide",
+    "sourceId": "services/cabinets",
+    "sourceType": "service",
+    "title": "Kitchen Cabinet Brands, Construction & Door Styles",
+    "urlPath": "/cabinets",
+    "chunkIndex": 0,
+    "content": "The right cabinets bring together style, storage and selection — so your kitchen works beautifully for the way you live. Featured Cabinet Brands: Schrock, Cubitac, CNC, JSI, Wolf, Fabuwood. Cabinet construction grades include all-plywood boxes, soft-close dovetail drawers, solid wood face frames, and heavy-duty concealed hinges. Fabuwood & Schrock: Premium custom and semi-custom cabinetry with extensive door styles (Shaker, raised panel, slab) and designer finishes (warm white, espresso, charcoal, sage green). Cubitac, JSI, Wolf, & CNC: Superior value-engineered and quick-ship cabinetry lines assembled and delivered within days. Pricing & Measurement: Cabinet costs depend on room layout (linear feet), door style, finish, and interior organizers. KFD provides 3D kitchen design consultations and laser measurements to determine exact pricing.",
+    "contentHash": "b0a99218093d00f0",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "brands": [
+        "Schrock",
+        "Cubitac",
+        "CNC",
+        "JSI",
+        "Wolf",
+        "Fabuwood"
+      ]
+    }
+  },
+  {
+    "id": "service_flooring_guide",
+    "sourceId": "services/flooring",
+    "sourceType": "service",
+    "title": "Flooring Materials: Hardwood vs. Luxury Vinyl (LVP) vs. Tile",
+    "urlPath": "/flooring",
+    "chunkIndex": 0,
+    "content": "Flooring for real life — comfortable, durable and beautiful spaces you’ll love coming home to. Hardwood Flooring: Authentic solid and engineered hardwood. Warm organic feel underfoot, adds long-term real estate resale value. Can be sanded and refinished multiple times. Sensitive to standing moisture; best for living rooms, bedrooms, and dining spaces. Luxury Vinyl Plank (LVP) & Laminates: 100% waterproof resilient flooring. Exceptionally scratch- and dent-resistant, realistic embossed wood grain visuals. Highly cost-effective; ideal for kitchens, bathrooms, mudrooms, basements, and homes with pets. Ceramic & Porcelain Tile: Impermeable, durable, and stain-resistant. Works seamlessly with radiant underfloor heating. Available in modern large-format, subway, and geometric patterns for kitchens and bathrooms. Installation: Turnkey installation by experienced in-house flooring crews is available for all flooring types.",
+    "contentHash": "3a6fb8eb106cb1a2",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "flooringTypes": [
+        "Hardwood",
+        "Luxury Vinyl Plank (LVP)",
+        "Tile",
+        "Laminate"
+      ]
+    }
+  },
+  {
+    "id": "service_vanities_guide",
+    "sourceId": "services/bathroom-vanities",
+    "sourceType": "service",
+    "title": "Bathroom Vanities: Sizes, Finishes & Countertop Tops",
+    "urlPath": "/bathroom-vanities",
+    "chunkIndex": 0,
+    "content": "Beautiful bathroom vanities that bring together style, storage and everyday comfort. Vanity collections include freestanding and floating wall-mount designs in sizes ranging from 24 inches to 72 inches (single and double sink layouts). Countertop pairings: Prefitted quartz and marble tops with undermount porcelain sinks. Finishes: Modern white, natural oak, rich walnut, navy blue, and matte black hardware.",
+    "contentHash": "dae90f51de984419",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "category": "bathroom-vanities"
+    }
+  },
+  {
+    "id": "service_kitchen_remodel_process",
+    "sourceId": "services/kitchen-remodel",
+    "sourceType": "service",
+    "title": "Kitchen Remodeling Workflow, Consultation & Contractor Scope",
+    "urlPath": "/kitchen-remodel",
+    "chunkIndex": 0,
+    "content": "Thoughtful design, quality cabinets and surfaces, and professional installation — all in one place. Remodeling Process Steps: 1. Initial Showroom Consultation (explore materials and layout ideas). 2. Laser Measurement & 3D Renderings (detailed floor plan). 3. Material Selection & Proposal Sign-off. 4. Professional Delivery, Demolition, Cabinet Installation, Countertop Templating, and Finish Carpentry. Trade Scope: Licensed Connecticut Home Improvement Contractor. Specializes in cabinetry, counters, tile backsplashes, and flooring. Independent exterior framing, roofing, and separate plumbing repairs are outside primary remodeling scope.",
+    "contentHash": "5ab21442fa0fff58",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "category": "remodeling"
+    }
+  },
+  {
+    "id": "faq_cms_1",
+    "sourceId": "pages/faq/1",
+    "sourceType": "faq",
+    "title": "FAQ: Where is your showroom?",
+    "urlPath": "/faq",
+    "chunkIndex": 0,
+    "content": "Question: Where is your showroom? Answer: 2434 Berlin Turnpike #7, Newington, CT 06111.",
+    "contentHash": "6206ac57f8ffa3c2",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "question": "Where is your showroom?"
+    }
+  },
+  {
+    "id": "faq_cms_2",
+    "sourceId": "pages/faq/2",
+    "sourceType": "faq",
+    "title": "FAQ: How can I request an estimate?",
+    "urlPath": "/faq",
+    "chunkIndex": 1,
+    "content": "Question: How can I request an estimate? Answer: Call (860) 757-3330, email hr@kitchenflooringdepot.com, visit the showroom, or use the quote form on this website. The source site offers a free in-store estimate.",
+    "contentHash": "b710f16ba8a5c152",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "question": "How can I request an estimate?"
+    }
+  },
+  {
+    "id": "faq_cms_3",
+    "sourceId": "pages/faq/3",
+    "sourceType": "faq",
+    "title": "FAQ: What services do you offer?",
+    "urlPath": "/faq",
+    "chunkIndex": 2,
+    "content": "Question: What services do you offer? Answer: Kitchen remodeling, cabinets, flooring (including tile, hardwood, laminate and vinyl), countertops, and bathroom vanities.",
+    "contentHash": "d6928c7c36ad1700",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "question": "What services do you offer?"
+    }
+  },
+  {
+    "id": "faq_cms_4",
+    "sourceId": "pages/faq/4",
+    "sourceType": "faq",
+    "title": "FAQ: Do you install what you sell?",
+    "urlPath": "/faq",
+    "chunkIndex": 3,
+    "content": "Question: Do you install what you sell? Answer: Yes. The kitchen remodeling page states that Kitchen & Flooring Depot can install products from flooring to countertops, sinks, and faucets.",
+    "contentHash": "27ab72122f7ed18c",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "question": "Do you install what you sell?"
+    }
+  },
+  {
+    "id": "faq_cms_5",
+    "sourceId": "pages/faq/5",
+    "sourceType": "faq",
+    "title": "FAQ: What are your exact opening hours?",
+    "urlPath": "/faq",
+    "chunkIndex": 4,
+    "content": "Question: What are your exact opening hours? Answer: The source site states “We are open 7 Days a Week” but does not publish exact daily open/close times. Please call to confirm before visiting.",
+    "contentHash": "f24ca6e282891e44",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "question": "What are your exact opening hours?"
+    }
+  },
+  {
+    "id": "faq_cms_6",
+    "sourceId": "pages/faq/6",
+    "sourceType": "faq",
+    "title": "FAQ: Do you publish product prices online?",
+    "urlPath": "/faq",
+    "chunkIndex": 5,
+    "content": "Question: Do you publish product prices online? Answer: No. The public source site does not list SKUs, stock counts, or checkout pricing. Request a quote for current pricing.",
+    "contentHash": "1773972b82e47546",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "question": "Do you publish product prices online?"
+    }
+  },
+  {
+    "id": "page_terms_policies",
+    "sourceId": "pages/terms",
+    "sourceType": "page",
+    "title": "Terms of Service, Custom Estimates & In-Home Measurement Policies",
+    "urlPath": "/terms",
+    "chunkIndex": 0,
+    "content": "1. Overview & Acceptance: These Terms of Service govern your use of the Kitchen & Flooring Depot website, online project assistant, consultation scheduling tools, and estimate intake forms. By accessing our website or submitting project details, you acknowledge and agree to these terms. 2. Custom Estimates & Informational Nature of Online Quotes: All project estimates, rough budget allowances, and initial material discussions provided online or through our AI project assistant are informational only and do not constitute formal, binding contracts. Exact pricing requires in-person laser measurements, material grade selection, edge profile specifications, and subfloor assessments conducted by our Newington team. Formal written proposals will be presented for customer signature prior to any material order or work commencement. 3. Consultation & In-Home Measurement Appointments: Showroom con",
+    "contentHash": "e084b807ecfa1b49",
+    "revision": "rev_2026-11-11",
+    "metadata": {
+      "type": "legal"
+    }
+  }
+]

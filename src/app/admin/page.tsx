@@ -64,17 +64,15 @@ export default function AdminDashboardPage() {
           <Link
             key={card.label}
             href={card.href}
-            className={`group rounded-md border bg-white p-5 transition duration-150 shadow-xs hover:border-[#028051]/50 ${
-              card.highlight ? "border-[#028051] bg-[#028051]/5" : "border-gray-200"
-            }`}
+            className={`group rounded-md border bg-white p-5 transition duration-150 shadow-xs hover:border-[#028051]/50 ${card.highlight ? "border-[#028051] bg-[#028051]/5" : "border-gray-200"
+              }`}
           >
             <p className="text-[0.72rem] font-bold tracking-wider text-gray-500 uppercase">
               {card.label}
             </p>
             <p
-              className={`mt-2 text-3xl font-extrabold tracking-tight ${
-                card.highlight ? "text-[#028051]" : "text-gray-900 group-hover:text-[#028051]"
-              }`}
+              className={`mt-2 text-3xl font-extrabold tracking-tight ${card.highlight ? "text-[#028051]" : "text-gray-900 group-hover:text-[#028051]"
+                }`}
             >
               {card.value}
             </p>
@@ -124,13 +122,12 @@ export default function AdminDashboardPage() {
                       </td>
                       <td className="py-3 text-right">
                         <span
-                          className={`inline-block px-2.5 py-0.5 rounded text-[0.68rem] font-bold uppercase tracking-wider ${
-                            enq.status === "New"
+                          className={`inline-block px-2.5 py-0.5 rounded text-[0.68rem] font-bold uppercase tracking-wider ${enq.status === "New"
                               ? "bg-emerald-100 text-emerald-800"
                               : enq.status === "In Progress"
-                              ? "bg-amber-100 text-amber-800"
-                              : "bg-gray-100 text-gray-700"
-                          }`}
+                                ? "bg-amber-100 text-amber-800"
+                                : "bg-gray-100 text-gray-700"
+                            }`}
                         >
                           {enq.status}
                         </span>
@@ -176,13 +173,12 @@ export default function AdminDashboardPage() {
                       </td>
                       <td className="py-3">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded text-[0.68rem] font-bold uppercase tracking-wider ${
-                            act.action === "publish"
+                          className={`inline-block px-2 py-0.5 rounded text-[0.68rem] font-bold uppercase tracking-wider ${act.action === "publish"
                               ? "bg-[#028051]/10 text-[#028051]"
                               : act.action === "save_draft"
-                              ? "bg-blue-50 text-blue-700"
-                              : "bg-gray-100 text-gray-700"
-                          }`}
+                                ? "bg-blue-50 text-blue-700"
+                                : "bg-gray-100 text-gray-700"
+                            }`}
                         >
                           {act.action.replace("_", " ")}
                         </span>
@@ -246,3 +242,4 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
+

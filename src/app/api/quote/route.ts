@@ -17,7 +17,8 @@ export async function POST(request: Request) {
   }
 
   const ip = clientIp(request.headers);
-  const limited = rateLimit(`quote:${hashIp(ip)}`, 5, 15 * 60_000);
+  const maxRequests = process.env.NODE_ENV === "production" ? 5 : 100;
+  const limited = rateLimit(`quote:${hashIp(ip)}`, maxRequests, 15 * 60_000);
   if (!limited.ok) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please try again later or call us." },

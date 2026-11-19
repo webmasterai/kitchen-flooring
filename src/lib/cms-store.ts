@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, unlink, readdir, copyFile } from "fs/promis
 import { existsSync } from "fs";
 import path from "path";
 import { revalidatePath } from "next/cache";
+import { safeResolveContent } from "./cms-path-security";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const DRAFTS_DIR = path.join(process.cwd(), "data", "drafts");
@@ -36,8 +37,7 @@ export type RedirectRule = {
 };
 
 export function resolveContentPath(modulePath: string, isDraft = false): string {
-  const clean = modulePath.replace(/^\/+|\.json$/g, "") + ".json";
-  return isDraft ? path.join(DRAFTS_DIR, clean) : path.join(CONTENT_DIR, clean);
+  return safeResolveContent(isDraft ? DRAFTS_DIR : CONTENT_DIR, modulePath);
 }
 
 export async function getContentData<T = unknown>(modulePath: string, preferDraft = false): Promise<{ data: T; status: ContentStatus }> {
@@ -143,11 +143,53 @@ export async function publishContent<T = unknown>(
     // ignore outside request scope
   }
 
+  // 6. Automatic CMS-to-RAG knowledge sync (indexes latest published revision immediately)
+  try {
+    const { syncModuleToKnowledgeIndex } = await import("./assistant/rag/indexer");
+    await syncModuleToKnowledgeIndex(modulePath, "publish");
+  } catch (ragErr) {
+    console.warn("[CMS Store] Automatic RAG sync error on publish:", ragErr);
+  }
+
   return {
     hasDraft: false,
     publishedAt: new Date().toISOString(),
     lastEditedBy: user.name,
   };
+}
+
+export async function unpublishContent(
+  modulePath: string,
+  user: { name: string; role: string },
+): Promise<void> {
+  const publishedPath = resolveContentPath(modulePath, false);
+  if (existsSync(publishedPath)) {
+    await createBackupSnapshot(`pre-unpublish-${modulePath.replace(/[^a-zA-Z0-9]/g, "-")}`);
+    await unlink(publishedPath);
+    await logAudit({
+      user: user.name,
+      userRole: user.role,
+      action: "delete",
+      module: modulePath,
+      summary: `Unpublished/deleted live content for ${modulePath}`,
+    });
+
+    // Automatically remove module from RAG knowledge index
+    try {
+      const { syncModuleToKnowledgeIndex } = await import("./assistant/rag/indexer");
+      await syncModuleToKnowledgeIndex(modulePath, "unpublish");
+    } catch (ragErr) {
+      console.warn("[CMS Store] RAG unpublish sync error:", ragErr);
+    }
+
+    try {
+      const route = modulePathToRoute(modulePath);
+      revalidatePath(route, "layout");
+      revalidatePath("/", "layout");
+    } catch {
+      // ignore
+    }
+  }
 }
 
 export async function discardDraft(modulePath: string, user: { name: string; role: string }): Promise<void> {

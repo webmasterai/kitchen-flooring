@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/cms-auth";
-import { getContentData, saveDraft, publishContent, discardDraft } from "@/lib/cms-store";
+import { getContentData, saveDraft, publishContent, discardDraft, unpublishContent } from "@/lib/cms-store";
 
 export const runtime = "nodejs";
 
@@ -19,7 +19,8 @@ export async function GET(
     return NextResponse.json({ ok: true, data: result.data, status: result.status });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Error";
-    const status = msg === "UNAUTHORIZED" ? 401 : msg === "FORBIDDEN" ? 403 : 500;
+    const status =
+      msg === "UNAUTHORIZED" ? 401 : msg === "FORBIDDEN" ? 403 : msg.startsWith("SECURITY_ERROR") ? 400 : 500;
     return NextResponse.json({ ok: false, error: msg }, { status });
   }
 }
@@ -38,7 +39,8 @@ export async function POST(
     return NextResponse.json({ ok: true, status });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Error";
-    const status = msg === "UNAUTHORIZED" ? 401 : msg === "FORBIDDEN" ? 403 : 500;
+    const status =
+      msg === "UNAUTHORIZED" ? 401 : msg === "FORBIDDEN" ? 403 : msg.startsWith("SECURITY_ERROR") ? 400 : 500;
     return NextResponse.json({ ok: false, error: msg }, { status });
   }
 }
@@ -57,25 +59,33 @@ export async function PUT(
     return NextResponse.json({ ok: true, status });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Error";
-    const status = msg === "UNAUTHORIZED" ? 401 : msg === "FORBIDDEN" ? 403 : 500;
+    const status =
+      msg === "UNAUTHORIZED" ? 401 : msg === "FORBIDDEN" ? 403 : msg.startsWith("SECURITY_ERROR") ? 400 : 500;
     return NextResponse.json({ ok: false, error: msg }, { status });
   }
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ slug: string[] }> },
 ) {
   try {
     const session = await requireAuth(["Owner", "Admin", "Editor"]);
     const { slug } = await params;
     const modulePath = slug.join("/");
+    const url = new URL(request.url);
+    const action = url.searchParams.get("action");
 
-    await discardDraft(modulePath, { name: session.name, role: session.role });
+    if (action === "unpublish" || action === "delete") {
+      await unpublishContent(modulePath, { name: session.name, role: session.role });
+    } else {
+      await discardDraft(modulePath, { name: session.name, role: session.role });
+    }
     return NextResponse.json({ ok: true });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Error";
-    const status = msg === "UNAUTHORIZED" ? 401 : msg === "FORBIDDEN" ? 403 : 500;
+    const status =
+      msg === "UNAUTHORIZED" ? 401 : msg === "FORBIDDEN" ? 403 : msg.startsWith("SECURITY_ERROR") ? 400 : 500;
     return NextResponse.json({ ok: false, error: msg }, { status });
   }
 }

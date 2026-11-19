@@ -212,7 +212,7 @@ export function HeroCarousel({
         ))}
 
         <div
-          className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent"
           aria-hidden
         />
 
@@ -222,18 +222,18 @@ export function HeroCarousel({
               <p className="mb-4 text-[0.7rem] font-semibold tracking-[0.22em] text-white/92 uppercase sm:text-[0.78rem]">
                 {eyebrow}
               </p>
-              <h1 className="heading-display text-[3.35rem] !font-bold leading-[1.01] tracking-[-0.03em] text-white sm:text-[4.25rem] lg:text-[5.15rem]">
+              <h1 className="heading-display text-[3.35rem] !font-bold leading-[1.01] tracking-[-0.03em] !text-white sm:text-[4.25rem] lg:text-[5.15rem]">
                 {headingLine1}
                 <br />
                 {headingLine2}
               </h1>
-              <p className="mt-5 max-w-[30rem] text-[1.05rem] leading-relaxed text-white/93 sm:text-[1.12rem]">
+              <p className="mt-5 max-w-[30rem] text-[1.05rem] leading-relaxed !text-white/95 sm:text-[1.12rem]">
                 {body}
               </p>
               <div className="mt-8 fade-up-delay">
                 <Link
                   href={ctaHref}
-                  className="inline-flex items-center justify-center gap-2 bg-forest px-8 py-4 text-base font-semibold tracking-wide text-white transition hover:bg-forest-soft"
+                  className="inline-flex items-center justify-center gap-2 bg-[#028051] px-8 py-4 text-base font-semibold tracking-wide text-white transition-all hover:bg-[#016641] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {ctaLabel}
                 </Link>

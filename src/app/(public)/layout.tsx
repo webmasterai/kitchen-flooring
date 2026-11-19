@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { TopStrip } from "@/components/layout/TopStrip";
 import { MotionProvider } from "@/components/ui/MotionProvider";
+import { AssistantContainer } from "@/components/assistant/AssistantContainer";
 
 export default function PublicSiteLayout({
   children,
@@ -22,6 +24,9 @@ export default function PublicSiteLayout({
         {children}
       </main>
       <SiteFooter />
+      <Suspense fallback={null}>
+        <AssistantContainer />
+      </Suspense>
     </MotionProvider>
   );
 }

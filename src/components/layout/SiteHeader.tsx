@@ -182,15 +182,18 @@ export function SiteHeader() {
                     aria-expanded={desktopServicesOpen}
                     aria-controls="services-mega-menu"
                     aria-haspopup="dialog"
-                    onClick={() => setDesktopServicesOpen((prev) => !prev)}
+                    onClick={() => {
+                      console.log("[SiteHeader] Services button clicked! Current state:", desktopServicesOpen);
+                      setDesktopServicesOpen((prev) => !prev);
+                    }}
                     className={cn(
                       "inline-flex items-center gap-1.5 text-[0.95rem] font-semibold transition-colors duration-150 rounded-md cursor-pointer",
                       desktopServicesOpen
-                        ? "bg-[#015335] text-white px-3.5 py-1.5 shadow-sm"
+                        ? "bg-[#028051] text-white px-3.5 py-1.5 shadow-sm"
                         : cn(
-                            "px-2.5 py-1.5 hover:text-forest",
+                            "px-2.5 py-1.5 hover:text-[#028051]",
                             active("/services")
-                              ? "text-forest underline decoration-forest decoration-2 underline-offset-[10px]"
+                              ? "text-charcoal underline decoration-[#028051] decoration-2 underline-offset-[10px]"
                               : "text-charcoal",
                           ),
                     )}
@@ -212,9 +215,9 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "text-[0.95rem] font-semibold hover:text-forest",
+                  "text-[0.95rem] font-semibold hover:text-[#028051]",
                   active(item.href)
-                    ? "text-forest underline decoration-forest decoration-2 underline-offset-[10px]"
+                    ? "text-charcoal underline decoration-[#028051] decoration-2 underline-offset-[10px]"
                     : "text-charcoal",
                 )}
                 aria-current={active(item.href) ? "page" : undefined}
@@ -229,9 +232,9 @@ export function SiteHeader() {
         <div className="hidden shrink-0 items-center gap-4 lg:flex xl:gap-5">
           <a
             href={`tel:${siteConfig.contact.phoneTel}`}
-            className="hidden items-center gap-2 text-[0.95rem] font-bold text-charcoal hover:text-forest xl:inline-flex"
+            className="hidden items-center gap-2 text-[0.95rem] font-bold text-charcoal hover:text-[#028051] xl:inline-flex transition-colors"
           >
-            <IconPhone className="h-4 w-4 text-forest" size={16} />
+            <IconPhone className="h-4 w-4 text-[#028051]" size={16} />
             {siteConfig.contact.phoneDisplay}
           </a>
           <ButtonLink href={quoteHref} className="whitespace-nowrap px-5 py-3.5 text-[0.95rem] xl:px-6">
@@ -290,7 +293,7 @@ export function SiteHeader() {
                     key={service.href}
                     href={service.href}
                     onClick={() => setDesktopServicesOpen(false)}
-                    className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-forest focus-visible:outline-offset-4"
+                    className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-[#028051] focus-visible:outline-offset-4"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-neutral-100">
                       <Image
@@ -302,12 +305,12 @@ export function SiteHeader() {
                       />
                     </div>
                     <div className="mt-3.5 flex items-center justify-between gap-2">
-                      <h3 className="heading-display text-lg lg:text-[1.2rem] font-semibold text-charcoal transition-colors group-hover:text-forest">
+                      <h3 className="heading-display text-lg lg:text-[1.2rem] font-semibold text-charcoal transition-colors group-hover:text-[#028051]">
                         {service.title}
                       </h3>
                       <span
                         aria-hidden="true"
-                        className="text-base font-bold text-forest transition-transform duration-200 group-hover:translate-x-1"
+                        className="text-base font-bold text-[#028051] transition-transform duration-200 group-hover:translate-x-1"
                       >
                         →
                       </span>
@@ -324,7 +327,7 @@ export function SiteHeader() {
                 <Link
                   href="/services"
                   onClick={() => setDesktopServicesOpen(false)}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-forest hover:underline focus-visible:outline-2 focus-visible:outline-forest"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#028051] hover:underline focus-visible:outline-2 focus-visible:outline-[#028051]"
                 >
                   View all services <span aria-hidden="true">→</span>
                 </Link>
@@ -354,7 +357,7 @@ export function SiteHeader() {
                     <IconChevron
                       className={cn(
                         "h-4 w-4 transition-transform duration-200",
-                        mobileServicesOpen ? "rotate-180 text-forest" : "text-charcoal",
+                        mobileServicesOpen ? "rotate-180 text-[#028051]" : "text-charcoal",
                       )}
                     />
                   </button>
@@ -385,7 +388,7 @@ export function SiteHeader() {
                               <h4 className="heading-display text-base font-semibold text-charcoal">
                                 {service.title}
                               </h4>
-                              <span className="text-forest text-sm font-bold">→</span>
+                              <span className="text-[#028051] text-sm font-bold">→</span>
                             </div>
                             <p className="line-clamp-2 text-xs leading-snug text-charcoal-soft">
                               {service.description}
@@ -401,7 +404,7 @@ export function SiteHeader() {
                             setMobileMenuOpen(false);
                             setMobileServicesOpen(false);
                           }}
-                          className="inline-flex items-center gap-1.5 text-sm font-bold text-forest hover:underline py-1.5"
+                          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#028051] hover:underline py-1.5"
                         >
                           View all services <span aria-hidden="true">→</span>
                         </Link>
@@ -418,7 +421,7 @@ export function SiteHeader() {
                 href={item.href}
                 className={cn(
                   "border-b border-border/60 py-3 text-base font-medium",
-                  active(item.href) && "text-forest",
+                  active(item.href) && "text-charcoal font-bold",
                 )}
                 aria-current={active(item.href) ? "page" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
@@ -430,9 +433,9 @@ export function SiteHeader() {
 
           <a
             href={`tel:${siteConfig.contact.phoneTel}`}
-            className="mt-3 inline-flex items-center gap-2 py-2 font-semibold"
+            className="mt-3 inline-flex items-center gap-2 py-2 font-semibold text-charcoal hover:text-[#028051]"
           >
-            <IconPhone className="h-4 w-4 text-forest" size={16} />
+            <IconPhone className="h-4 w-4 text-[#028051]" size={16} />
             {siteConfig.contact.phoneDisplay}
           </a>
           <ButtonLink href={quoteHref} className="mt-2 w-full" onClick={() => setMobileMenuOpen(false)}>

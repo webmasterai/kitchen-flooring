@@ -51,8 +51,8 @@ export function Hero() {
       ctaLabel={hero.ctaLabel}
       ctaHref={hero.ctaHref}
       slides={hero.slides}
-      autoplay={(hero as any).autoplay !== false}
-      autoplayInterval={(hero as any).autoplayInterval ? Number((hero as any).autoplayInterval) * 1000 : 5500}
+      autoplay={(hero as { autoplay?: boolean }).autoplay !== false}
+      autoplayInterval={(hero as { autoplayInterval?: number | string }).autoplayInterval ? Number((hero as { autoplayInterval?: number | string }).autoplayInterval) * 1000 : 5500}
     />
   );
 }
@@ -162,7 +162,7 @@ export function ShowroomSection() {
       <div className="container-wide grid items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-16">
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory-deep">
           <Image
-            src={(homeContent.showroom as any)?.image?.src || (homeContent.showroom as any)?.image || aboutPage.showroomImage}
+            src={homeContent.showroom.image?.src || aboutPage.showroomImage}
             alt="Kitchen showroom inspiration with wood cabinetry"
             fill
             sizes="(max-width: 1024px) 100vw, 48vw"
@@ -346,8 +346,8 @@ export function QuoteSection() {
   return (
     <section className="relative overflow-hidden py-10 lg:py-16">
       <Image
-        src={(homeContent.quote as any)?.image?.src || (homeContent.quote as any)?.image || "/media/cta/quote-cta-plant-countertop.jpg"}
-        alt={(homeContent.quote as any)?.image?.alt || "Warm ivory wall and countertop"}
+        src={homeContent.quote.image?.src || "/media/cta/quote-cta-plant-countertop.jpg"}
+        alt={homeContent.quote.image?.alt || "Warm ivory wall and countertop"}
         fill
         sizes="100vw"
         className="object-cover object-[24%_bottom] sm:object-[15%_bottom] md:object-[6%_bottom] lg:object-[left_bottom] pointer-events-none"

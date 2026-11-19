@@ -8,22 +8,22 @@
     "ctaHref": "/kitchen-remodel",
     "slides": [
       {
-        "id": "hero-cabinets-photo12",
-        "src": "/media/services/Photo12-1920w-2.jpg",
-        "alt": "Full kitchen installation with custom dark blue and charcoal cabinetry, marble island, and hardwood floors",
+        "id": "hero-oak-marble-island",
+        "src": "/media/hero/warm-oak-kitchen-marble-island.webp",
+        "alt": "Luxury custom kitchen with natural white oak pantry cabinetry, calacatta gold marble waterfall island, and warm hardwood floors in Newington CT",
+        "objectPosition": "50% 50%"
+      },
+      {
+        "id": "hero-sunlit-white-kitchen",
+        "src": "/media/services/sunlit-white-kitchen-marble-island.webp",
+        "alt": "Bright transitional kitchen remodel featuring custom white shaker cabinets, custom range hood, marble waterfall island with breakfast seating, and brass dome pendants",
         "objectPosition": "50% 45%"
       },
       {
-        "id": "hero-main",
-        "src": "/media/hero/kitchen-main-hero-d51cb748-qqt2r33ci2xqcey4jj8t3dmervom0gcngyzg56kbu4.jpeg",
-        "alt": "Bright modern kitchen with island seating, white cabinetry and wood flooring",
-        "objectPosition": "50% 45%"
-      },
-      {
-        "id": "hero-rune",
-        "src": "/media/hero/rune-enstad-1090369-unsplash.jpg",
-        "alt": "Complete kitchen remodel with white cabinets, wood counters and a breakfast nook",
-        "objectPosition": "50% 45%"
+        "id": "hero-charcoal-oak-kitchen",
+        "src": "/media/cabinets/sunlit-charcoal-kitchen-oak-island.webp",
+        "alt": "Modern two-tone kitchen cabinetry featuring matte charcoal perimeter cabinets, natural white oak island with marble countertop, and fluted glass display uppers",
+        "objectPosition": "50% 50%"
       }
     ],
     "autoplayInterval": 5.5,
@@ -64,8 +64,8 @@
     "ctaLabel": "Visit Our Showroom →",
     "ctaHref": "/contact",
     "image": {
-      "src": "/media/services/Photo12-1920w-2.jpg",
-      "alt": "Kitchen showroom inspiration with wood cabinetry and modern island"
+      "src": "/media/showroom/warm-oak-kitchen-ribbed-island.webp",
+      "alt": "Showroom custom kitchen display with curved fluted oak island, stone countertop, warm white cabinetry, and fluted glass pendant lighting"
     }
   },
   "projects": {
@@ -113,8 +113,8 @@
     "headingLine2": "you love.",
     "body": "Reach out with questions or project details. Our team can help with cabinets, flooring, countertops, vanities, and full kitchen remodels — including a free in-store estimate.",
     "image": {
-      "src": "/media/cta/quote-cta-plant-countertop.jpg",
-      "alt": "Ivory wall with potted olive plant and warm stone countertop"
+      "src": "/media/cta/warm-ivory-wall-olive-branches.webp",
+      "alt": "Warm ivory plaster wall with dappled sunlight, olive branch shadows, and rustic ceramic vase on a limestone countertop ledge"
     }
   },
   "visibleSections": {
@@ -130,6 +130,6 @@
   "seo": {
     "title": "Kitchen & Flooring Depot | Newington, CT Remodeling Showroom",
     "description": "Custom kitchens, flooring, countertops, and bathroom vanities in Newington, CT. Visit our showroom or request a free quote.",
-    "ogImage": "/media/services/Photo12-1920w-2.jpg"
+    "ogImage": "/media/hero/warm-oak-kitchen-marble-island.webp"
   }
 }

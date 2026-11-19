@@ -5,12 +5,12 @@ type Variant = "primary" | "secondary" | "ghost" | "link";
 
 const variants: Record<Variant, string> = {
   primary:
-    "inline-flex items-center justify-center gap-2 bg-forest text-white px-5 py-3 text-sm font-semibold tracking-wide transition-all duration-200 hover:bg-forest-deep focus-visible:outline-offset-4",
+    "inline-flex items-center justify-center gap-2 bg-[#028051] text-white px-5 py-3 text-sm font-semibold tracking-wide transition-all duration-200 hover:bg-[#016641] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#028051]",
   secondary:
-    "inline-flex items-center justify-center gap-2 border border-forest text-forest px-5 py-3 text-sm font-semibold tracking-wide transition-all duration-200 hover:bg-forest hover:text-white",
+    "inline-flex items-center justify-center gap-2 border border-[#028051] text-[#028051] px-5 py-3 text-sm font-semibold tracking-wide transition-all duration-200 hover:bg-[#028051] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#028051]",
   ghost:
-    "inline-flex items-center justify-center gap-2 text-forest text-sm font-semibold tracking-wide transition-colors duration-200 hover:text-forest-deep",
-  link: "inline-flex items-center gap-2 text-forest font-semibold underline underline-offset-4 decoration-forest/40 hover:decoration-forest transition-colors duration-200",
+    "inline-flex items-center justify-center gap-2 text-[#000000] text-sm font-semibold tracking-wide transition-colors duration-200 hover:text-[#028051]",
+  link: "inline-flex items-center gap-2 text-[#028051] font-semibold underline underline-offset-4 decoration-[#028051]/40 hover:decoration-[#016641] hover:text-[#016641] transition-colors duration-200",
 };
 
 type Props = ComponentProps<typeof Link> & {

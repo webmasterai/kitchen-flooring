@@ -9,8 +9,8 @@
     "headingLine1": "Let’s talk about",
     "headingLine2": "your home.",
     "body": "Planning a kitchen remodel, new flooring or a bathroom update? We’re here to help.",
-    "backgroundImage": "/media/cta/quote-cta-plant-countertop.jpg",
-    "backgroundAlt": "Ivory wall with olive foliage and natural countertop",
+    "backgroundImage": "/media/cta/warm-ivory-wall-olive-branches.webp",
+    "backgroundAlt": "Warm ivory plaster wall with olive foliage shadows and natural stone countertop",
     "foliageImage": "",
     "foliageAlt": ""
   },
@@ -19,8 +19,8 @@
     "body": "Whether you’re ready to remodel or still exploring options, our Newington team is happy to help. Reach out by phone, email, or the form — we’ll guide you through materials, design, and next steps."
   },
   "kitchenImage": {
-    "src": "/media/portfolio/Flora1-1.jpg",
-    "alt": "Custom kitchen with island seating and warm finishes"
+    "src": "/media/services/sunlit-white-kitchen-marble-island.webp",
+    "alt": "Custom remodeled kitchen with marble waterfall island and warm oak flooring"
   },
   "form": {
     "heading": "Tell us about your project.",

@@ -122,8 +122,8 @@ async function main() {
     console.error("[Error] Admin email is required (use --email=... or BOOTSTRAP_ADMIN_EMAIL env var)");
     process.exit(1);
   }
-  if (!password || password.length < 8) {
-    console.error("[Error] Admin password must be at least 8 characters long");
+  if (!password || password.length < 12) {
+    console.error("[Error] Admin password must be at least 12 characters long for security compliance.");
     process.exit(1);
   }
   if (!name) {

@@ -1,0 +1,30 @@
+{
+  "id": "accessibility",
+  "slug": "accessibility",
+  "title": "Accessibility Statement",
+  "effectiveDate": "2026-11-07",
+  "draftNotice": "DRAFT ACCESSIBILITY STATEMENT — Reflects ongoing digital accessibility efforts. Does not constitute a formal certification of WCAG 2.1 AA conformance; comprehensive third-party automated and manual screen-reader auditing is pending.",
+  "sections": [
+    {
+      "heading": "1. Commitment to Accessibility",
+      "body": "Kitchen & Flooring Depot is committed to providing a website that is accessible to the widest possible audience, regardless of technology or ability. We strive to adhere to established best practices and digital accessibility guidelines."
+    },
+    {
+      "heading": "2. Standards & Technical Targets",
+      "body": "Our ongoing development process aims to align with the World Wide Web Consortium (W3C) Web Content Accessibility Guidelines (WCAG) 2.1 Level AA standards. These guidelines outline how to make web content more accessible to people with disabilities, including users of screen readers, speech recognition software, and alternative input devices."
+    },
+    {
+      "heading": "3. Accessibility Measures Implemented",
+      "body": "To improve access, our website incorporates semantic HTML landmark elements, keyboard-operable modal dialogs and navigation controls, responsive viewport scaling, readable contrast standards, and alternative text on informative product imagery."
+    },
+    {
+      "heading": "4. Known Limitations & Ongoing Review",
+      "body": "While we strive to ensure that all pages and features are usable, some third-party interactive widgets, map embeds, or vendor-supplied product swatches may present usability challenges. Comprehensive third-party accessibility testing and screen-reader validation are ongoing."
+    },
+    {
+      "heading": "5. Feedback & Assistance",
+      "body": "We welcome your feedback on the accessibility of our website. If you encounter an accessibility barrier or need assistance with any part of our site, please contact our team at (860) 757-3330 or email hr@kitchenflooringdepot.com. We are happy to assist you by phone, email, or in person at our Newington showroom."
+    }
+  ]
+}
+

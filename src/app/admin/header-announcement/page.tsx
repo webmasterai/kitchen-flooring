@@ -103,7 +103,7 @@ export default function AdminHeaderAnnouncementPage() {
         <div className="flex items-center justify-between border-b pb-3">
           <div>
             <h3 className="text-base font-bold text-gray-900">Announcement Bar</h3>
-            <p className="text-xs text-gray-500">The dark green top utility strip displayed on desktop and mobile.</p>
+            <p className="text-xs text-gray-500">The black top utility strip displayed on desktop and mobile.</p>
           </div>
           <label className="flex items-center gap-2 cursor-pointer font-bold text-xs text-gray-700">
             <input

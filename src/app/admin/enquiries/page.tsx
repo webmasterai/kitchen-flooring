@@ -280,22 +280,31 @@ export default function AdminEnquiriesPage() {
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setSelectedEnquiry(null)}
-                  className="rounded-xl border border-gray-200 px-4 py-2 text-xs font-bold text-gray-600 hover:bg-gray-50"
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <a
+                  href="/admin/assistant"
+                  className="rounded-xl bg-emerald-50 text-[#015335] border border-emerald-200 px-3.5 py-2 text-xs font-bold hover:bg-emerald-100 transition inline-flex items-center gap-1.5"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={handleUpdateStatus}
-                  disabled={updating}
-                  className="rounded-xl bg-[#028051] px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#016641] disabled:opacity-50"
-                >
-                  {updating ? "Saving..." : "Save Status & Notes"}
-                </button>
+                  <span>Open Assistant Transcripts</span>
+                  <span>→</span>
+                </a>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEnquiry(null)}
+                    className="rounded-xl border border-gray-200 px-4 py-2 text-xs font-bold text-gray-600 hover:bg-gray-50"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleUpdateStatus}
+                    disabled={updating}
+                    className="rounded-xl bg-[#028051] px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#016641] disabled:opacity-50"
+                  >
+                    {updating ? "Saving..." : "Save Status & Notes"}
+                  </button>
+                </div>
               </div>
             </div>
           </div>

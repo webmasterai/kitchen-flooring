@@ -13,7 +13,7 @@ import { homeContent, siteConfig } from "@/lib/content";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export function generateMetadata(): Metadata {
-  const seo = (homeContent as any).seo;
+  const seo = (homeContent as { seo?: { title?: string; description?: string } }).seo;
   return pageMetadata(
     seo?.title || siteConfig.name,
     seo?.description || siteConfig.description,
@@ -21,7 +21,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default function HomePage() {
-  const visible = (homeContent as any).visibleSections;
+  const visible = (homeContent as { visibleSections?: Record<string, boolean> }).visibleSections;
   return (
     <>
       {(!visible || visible.hero !== false) && <Hero />}

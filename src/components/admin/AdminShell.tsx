@@ -14,12 +14,14 @@ export type AdminUserSession = {
 
 const navigationModules = [
   { href: "/admin", label: "Dashboard", icon: "dashboard" },
+  { href: "/admin/assistant", label: "AI Sales Assistant", icon: "assistant" },
+  { href: "/admin/appointments", label: "Appointments & Schedule", icon: "calendar" },
+  { href: "/admin/enquiries", label: "Enquiries", icon: "enquiries" },
   { href: "/admin/homepage", label: "Homepage", icon: "home" },
   { href: "/admin/pages", label: "Pages", icon: "pages" },
   { href: "/admin/services", label: "Services", icon: "services" },
   { href: "/admin/projects", label: "Portfolio / Projects", icon: "projects" },
   { href: "/admin/gallery", label: "Gallery & Categories", icon: "gallery" },
-  { href: "/admin/enquiries", label: "Enquiries", icon: "enquiries" },
   { href: "/admin/reviews", label: "Reviews", icon: "reviews" },
   { href: "/admin/media", label: "Media Library", icon: "media" },
   { href: "/admin/navigation", label: "Navigation", icon: "nav" },
@@ -36,6 +38,18 @@ function ModuleIcon({ name, className = "w-5 h-5" }: { name: string; className?:
       return (
         <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+      );
+    case "assistant":
+      return (
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+      );
+    case "calendar":
+      return (
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
       );
     case "home":

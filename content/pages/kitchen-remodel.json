@@ -11,9 +11,9 @@
     "ctaLabel": "Plan Your Kitchen",
     "ctaHref": "/contact#contact-form",
     "image": {
-      "src": "/media/services/3bb437a5e748087f10a451927ead9a61bb31852d_hero-image-1.jpg",
-      "alt": "Bright modern kitchen with island seating and pendant lighting",
-      "objectPosition": "center"
+      "src": "/media/services/sunlit-white-kitchen-marble-island.webp",
+      "alt": "Bright transitional kitchen remodel featuring custom white shaker cabinets, custom range hood, marble waterfall island with breakfast seating, and brass dome pendants",
+      "objectPosition": "center 45%"
     }
   },
   "benefits": [
@@ -43,8 +43,8 @@
     "linkLabel": "Visit Our Showroom",
     "linkHref": "/contact",
     "image": {
-      "src": "/media/services/61a2fbdf073d5845a6c19ad6a246dfc86247e601_swanky-spot-hero.jpg",
-      "alt": "Remodeled modern kitchen with island and open layout from Kitchen & Flooring Depot",
+      "src": "/media/cabinets/contemporary-walnut-slab-kitchen.webp",
+      "alt": "Contemporary custom kitchen with warm natural walnut slab cabinetry, marble waterfall island, and built-in storage",
       "objectPosition": "center"
     }
   },
@@ -57,8 +57,8 @@
         "body": "Stylish, durable cabinets for every home.",
         "href": "/cabinets",
         "image": {
-          "src": "/media/services/Photo12-1920w-2.jpg",
-          "alt": "Kitchen cabinet inspiration photography"
+          "src": "/media/cabinets/sunlit-charcoal-kitchen-oak-island.webp",
+          "alt": "Modern kitchen cabinet inspiration with two-tone charcoal and white oak cabinetry"
         }
       },
       {
@@ -67,8 +67,8 @@
         "body": "Beautiful, long-lasting surfaces.",
         "href": "/countertops",
         "image": {
-          "src": "/media/services/c96f081c-3d94-4c25-b210-fdd92b9f619e_KitchenFusionStone-1024x896.jpg",
-          "alt": "Countertop surface inspiration photography"
+          "src": "/media/countertops/ivory-marble-waterfall-island.webp",
+          "alt": "Countertop surface inspiration with an ivory marble waterfall island"
         }
       },
       {
@@ -77,8 +77,8 @@
         "body": "Quality flooring to complete your space.",
         "href": "/flooring",
         "image": {
-          "src": "/media/services/laminate-vs-vinyl-feature-pic-1_2048x.webp",
-          "alt": "Flooring inspiration photography"
+          "src": "/media/flooring/sunlit-oak-flooring-living-room.webp",
+          "alt": "Quality wide-plank white oak flooring in a bright open living and kitchen space"
         }
       },
       {

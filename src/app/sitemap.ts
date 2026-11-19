@@ -24,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/request-quote",
     "/faq",
     "/privacy-policy",
+    "/terms",
+    "/accessibility",
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({

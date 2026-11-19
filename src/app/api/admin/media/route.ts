@@ -37,7 +37,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, asset });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Upload error";
-    return NextResponse.json({ ok: false, error: msg }, { status: 500 });
+    const status =
+      msg === "UNAUTHORIZED"
+        ? 401
+        : msg === "FORBIDDEN"
+        ? 403
+        : msg.startsWith("SECURITY_ERROR") ||
+          msg.includes("Invalid") ||
+          msg.includes("disabled") ||
+          msg.includes("signature") ||
+          msg.includes("Disguised")
+        ? 400
+        : 500;
+    return NextResponse.json({ ok: false, error: msg }, { status });
   }
 }
 

@@ -15,6 +15,12 @@ cpSync(path.join(root, ".next", "static"), path.join(standalone, ".next", "stati
   recursive: true,
 });
 
+// Runtime DB bootstrap reads ./migrations from process.cwd()
+const migrationsSrc = path.join(root, "migrations");
+if (existsSync(migrationsSrc)) {
+  cpSync(migrationsSrc, path.join(standalone, "migrations"), { recursive: true });
+}
+
 // Fail fast if prerendered HTML references a CSS chunk that was not copied.
 const chunksDir = path.join(standalone, ".next", "static", "chunks");
 const cssOnDisk = new Set(

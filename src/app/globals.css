@@ -1,21 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --forest: #028051;
-  --forest-deep: #016641;
-  --forest-soft: #039a63;
-  --forest-muted: #d3efe4;
-  --logo-blue: #3c55a2;
-  --ivory: #f7f5ef;
-  --ivory-deep: #efebe2;
-  --white: #ffffff;
-  --charcoal: #1c211e;
-  --charcoal-soft: #4a524d;
-  --border: #d9d2c5;
-  --gold: #c4a35a;
+  /* Approved Palette: Brand green, Crisp White, Light Stone */
+  --teal: #028051;
+  --teal-hover: #028051;
+  --announcement: #000000;
+
+  --white: #FFFFFF;
+  --stone: #F4F6F3;
+  --stone-deep: #E8ECE6;
+
+  --heading: #000000;
+  --body: #485650;
+  --sage: #DCE9E2;
+  --sage-muted: #EAF1ED;
+
+  --border: #DCE3DE;
+  --border-light: #E9EFEB;
+
+  /* Accessibility & semantic states */
   --focus: #028051;
   --error: #9b2c2c;
   --success: #028051;
+  --warning: #b45309;
+
+  /* Aliases — keep existing utilities aligned to brand green */
+  --primary: var(--teal);
+  --primary-hover: var(--teal-hover);
+  --charcoal: #000000;
+  /* Headings / primary text */
+  --charcoal-hover: #028051;
+  --charcoal-soft: #485650;
+  /* Body text */
+  --ivory: #F4F6F3;
+  /* Alternate section background: light stone */
+  --ivory-deep: #DCE9E2;
+  /* Soft sage / image container fallback */
+  --bronze: #028051;
+  --bronze-dark: #028051;
+  --bronze-light: #DCE9E2;
+  --bronze-muted: #F4F6F3;
+  --forest: #028051;
+  /* Brand green */
+  --forest-deep: #016641;
+  /* Brand green hover */
+  --forest-soft: #039a63;
+  --forest-muted: #DCE9E2;
+  --logo-blue: #3c55a2;
+  --gold: #C28B38;
 
   /* Spacing scale (4px/8px rhythm) */
   --space-1: 0.25rem;
@@ -37,15 +69,35 @@
 }
 
 @theme inline {
+  --color-teal: var(--teal);
+  --color-teal-hover: var(--teal-hover);
+  --color-announcement: var(--announcement);
+  --color-stone: var(--stone);
+  --color-stone-deep: var(--stone-deep);
+  --color-sage: var(--sage);
+  --color-sage-muted: var(--sage-muted);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-hover: var(--charcoal-hover);
+  --color-charcoal-soft: var(--charcoal-soft);
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-white: var(--white);
+  --color-bronze: var(--bronze);
+  --color-bronze-dark: var(--bronze-dark);
+  --color-bronze-light: var(--bronze-light);
+  --color-bronze-muted: var(--bronze-muted);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-forest: var(--forest);
   --color-forest-deep: var(--forest-deep);
   --color-forest-soft: var(--forest-soft);
   --color-forest-muted: var(--forest-muted);
-  --color-ivory: var(--ivory);
-  --color-ivory-deep: var(--ivory-deep);
-  --color-charcoal: var(--charcoal);
-  --color-charcoal-soft: var(--charcoal-soft);
-  --color-border: var(--border);
   --color-gold: var(--gold);
   --font-sans: var(--font-body);
   --font-serif: var(--font-display);
@@ -72,7 +124,7 @@
 
   body {
     background: var(--white);
-    color: var(--charcoal);
+    color: var(--body);
     font-family: var(--font-body), ui-sans-serif, sans-serif;
     font-size: 1.0625rem;
     line-height: 1.65;
@@ -85,7 +137,8 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--forest) 25%, white);
+    background: color-mix(in oklab, var(--teal) 22%, white);
+    color: var(--heading);
   }
 }
 
@@ -116,6 +169,44 @@
   letter-spacing: -0.03em;
   line-height: 1.04;
   text-wrap: pretty;
+  color: var(--heading);
+}
+
+/* Scoped protection: Carousel hero text must remain pure white on every slide */
+[aria-roledescription="carousel"] .heading-display,
+[aria-roledescription="carousel"] h1 {
+  color: #FFFFFF !important;
+}
+
+[aria-roledescription="carousel"] p {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Scoped protection: Headings and descriptions on image-overlay heroes and solid green CTA backgrounds must be pure white */
+.page-hero .heading-display,
+.page-hero h1,
+.page-hero h2,
+.cta-band .heading-display,
+.cta-band h2,
+.bg-forest .heading-display,
+.bg-forest h1,
+.bg-forest h2,
+.bg-forest-deep .heading-display,
+.bg-forest-deep h1,
+.bg-forest-deep h2 {
+  color: #FFFFFF !important;
+}
+
+.page-hero p,
+.cta-band p {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Ensure ButtonLinks on green CTA bands maintain their white background and green text */
+.cta-band .bg-white,
+.cta-band a.bg-white {
+  background-color: #FFFFFF !important;
+  color: #028051 !important;
 }
 
 /* Cabinets / Flooring page shells — modestly wider rail without changing global containers */
@@ -131,7 +222,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--forest);
+  color: var(--teal);
 }
 
 .fade-up {
@@ -151,6 +242,7 @@
     opacity: 0;
     transform: translateY(18px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -184,30 +276,53 @@ html.motion-ready:not(.reduced-motion) .reveal-on-scroll.is-revealed {
 }
 
 /* Staggered card and image grids */
-html.motion-ready:not(.reduced-motion) .stagger-grid:not(.is-revealed) > * {
+html.motion-ready:not(.reduced-motion) .stagger-grid:not(.is-revealed)>* {
   opacity: 0;
   transform: translateY(18px);
 }
 
-html.motion-ready:not(.reduced-motion) .stagger-grid > * {
+html.motion-ready:not(.reduced-motion) .stagger-grid>* {
   transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
-html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed > * {
+html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed>* {
   opacity: 1;
   transform: translateY(0);
 }
 
 /* Progressive stagger delays for card grids */
-html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed > *:nth-child(1) { transition-delay: 40ms; }
-html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed > *:nth-child(2) { transition-delay: 110ms; }
-html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed > *:nth-child(3) { transition-delay: 180ms; }
-html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed > *:nth-child(4) { transition-delay: 250ms; }
-html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed > *:nth-child(5) { transition-delay: 320ms; }
-html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed > *:nth-child(6) { transition-delay: 390ms; }
-html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed > *:nth-child(7) { transition-delay: 460ms; }
-html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed > *:nth-child(8) { transition-delay: 530ms; }
+html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed>*:nth-child(1) {
+  transition-delay: 40ms;
+}
+
+html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed>*:nth-child(2) {
+  transition-delay: 110ms;
+}
+
+html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed>*:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed>*:nth-child(4) {
+  transition-delay: 250ms;
+}
+
+html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed>*:nth-child(5) {
+  transition-delay: 320ms;
+}
+
+html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed>*:nth-child(6) {
+  transition-delay: 390ms;
+}
+
+html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed>*:nth-child(7) {
+  transition-delay: 460ms;
+}
+
+html.motion-ready:not(.reduced-motion) .stagger-grid.is-revealed>*:nth-child(8) {
+  transition-delay: 530ms;
+}
 
 /* Card images: gentle zoom on hover within clipped containers */
 .group:hover img,
@@ -221,7 +336,8 @@ a.group:hover img {
 }
 
 /* Smooth interactive transitions for buttons, links, and action elements */
-a, button {
+a,
+button {
   transition-property: color, background-color, border-color, opacity, transform, box-shadow;
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -238,10 +354,12 @@ a .group-hover\:translate-x-1 {
 details {
   transition: background-color 200ms ease;
 }
+
 details summary {
   user-select: none;
 }
-details[open] summary ~ * {
+
+details[open] summary~* {
   animation: details-expand 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -250,6 +368,7 @@ details[open] summary ~ * {
     opacity: 0;
     transform: translateY(-6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

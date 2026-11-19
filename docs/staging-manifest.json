@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-11-19T05:43:06.902Z",
+  "purpose": "staging_deploy_pack",
+  "coolifyAccess": "not_verified",
+  "wordpressDns": "unchanged",
+  "database": {
+    "strategy": "migrations_only_then_optional_knowledge_seed",
+    "migrations": [
+      "migrations/001_assistant_tables.sql",
+      "migrations/002_knowledge_and_settings.sql",
+      "migrations/003_action_records_and_sync.sql",
+      "migrations/004_usage_and_budget_tracking.sql"
+    ],
+    "importLocalChats": false,
+    "importLocalAppointments": false,
+    "importLocalEnquiries": false,
+    "importLocalUsers": false
+  },
+  "approvedPacks": {
+    "cmsContentJson": {
+      "count": 25,
+      "files": [
+        "content/gallery.json",
+        "content/home.json",
+        "content/import/manifest.json",
+        "content/import/pages-discovered.json",
+        "content/pages/about.json",
+        "content/pages/accessibility.json",
+        "content/pages/bathroom-vanities-media-sources.json",
+        "content/pages/bathroom-vanities.json",
+        "content/pages/cabinets-media-sources.json",
+        "content/pages/cabinets.json",
+        "content/pages/contact.json",
+        "content/pages/countertops.json",
+        "content/pages/faq.json",
+        "content/pages/flooring-media-sources.json",
+        "content/pages/flooring.json",
+        "content/pages/kitchen-remodel.json",
+        "content/pages/portfolio.json",
+        "content/pages/privacy.json",
+        "content/pages/services-media-sources.json",
+        "content/pages/services.json",
+        "content/pages/terms.json",
+        "content/projects.json",
+        "content/services.json",
+        "content/site.json",
+        "content/testimonials.json"
+      ]
+    },
+    "publicMedia": {
+      "count": 329,
+      "sample": [
+        "public/media/avatars/ayesha-s.jpg",
+        "public/media/avatars/carley-f.jpg",
+        "public/media/cabinets/contemporary-walnut-slab-kitchen.webp",
+        "public/media/cabinets/finishes/glazed-jk-chocolate.webp",
+        "public/media/cabinets/finishes/glazed-jk-creme-maple.webp",
+        "public/media/cabinets/finishes/glazed-jk-creme.webp",
+        "public/media/cabinets/finishes/glazed-jk-pearl-maple.webp",
+        "public/media/cabinets/finishes/glazed-jk-pearl.webp",
+        "public/media/cabinets/finishes/painted-cnc-broadway-cotton.jpg",
+        "public/media/cabinets/finishes/painted-cnc-dover-white.jpg",
+        "public/media/cabinets/finishes/painted-cnc-luxor-white.jpg",
+        "public/media/cabinets/finishes/painted-jk-white-shaker.webp",
+        "public/media/cabinets/finishes/painted-wolf-dartmouth-white.png",
+        "public/media/cabinets/finishes/stained-cnc-dover-saddle.jpg",
+        "public/media/cabinets/finishes/stained-cnc-luxor-harvest.jpg",
+        "public/media/cabinets/finishes/stained-fabuwood-timber-door.webp",
+        "public/media/cabinets/finishes/stained-fabuwood-timber.webp",
+        "public/media/cabinets/finishes/stained-wolf-brownstone.png",
+        "public/media/cabinets/storage/white-oak-drawers-brass-pulls.webp",
+        "public/media/cabinets/storage/wolf-artisan-pullout-drawers.jpg"
+      ]
+    },
+    "ragKnowledge": {
+      "source": "data/knowledge-chunks.json",
+      "chunkCount": 13,
+      "seedScript": "scripts/seed-knowledge-only.mjs"
+    },
+    "adminInit": {
+      "method": "Coolify env ADMIN_INITIAL_EMAIL / ADMIN_INITIAL_PASSWORD / ADMIN_INITIAL_NAME",
+      "script": "scripts/bootstrap-admin.mjs (entrypoint)",
+      "note": "Do not copy local data/users.json"
+    }
+  },
+  "excludedRuntime": {
+    "assistantChats": "excluded — do not import",
+    "appointments": "excluded — do not import",
+    "enquiries": "excluded — do not import",
+    "usersJson": "excluded — bootstrap via Coolify ADMIN_INITIAL_* only",
+    "privateUploads": "excluded — empty on staging"
+  },
+  "secrets": {
+    "generator": "scripts/generate-deploy-secrets.mjs",
+    "outputHint": "data/backups/.deploy-secrets.env (gitignored)",
+    "printSecrets": false
+  }
+}

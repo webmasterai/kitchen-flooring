@@ -149,6 +149,22 @@ export function SiteFooter() {
                 Privacy Policy
               </Link>
             </li>
+            <li>
+              <Link
+                href="/terms"
+                className={light ? "hover:text-forest" : "hover:text-white"}
+              >
+                Terms of Service
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/accessibility"
+                className={light ? "hover:text-forest" : "hover:text-white"}
+              >
+                Accessibility
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -237,6 +253,18 @@ export function SiteFooter() {
               className={light ? "hover:text-forest" : "hover:text-white"}
             >
               Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              className={light ? "hover:text-forest" : "hover:text-white"}
+            >
+              Terms of Service
+            </Link>
+            <Link
+              href="/accessibility"
+              className={light ? "hover:text-forest" : "hover:text-white"}
+            >
+              Accessibility
             </Link>
             <span>{siteConfig.credit.text}</span>
           </div>

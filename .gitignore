@@ -33,6 +33,7 @@ yarn-error.log*
 
 # env files (exclude secrets)
 .env
+.env.*
 .env*.local
 !.env.example
 
@@ -45,6 +46,11 @@ yarn-error.log*
 /data/audit.json
 /data/sessions/
 /data/sessions.json
+/data/private-uploads/
+/data/assistant-db.json
+
+# local scratch / one-off tooling artifacts (never ship)
+/scratch/
 
 # temporary files & screenshots in root
 *.png

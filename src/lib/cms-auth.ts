@@ -27,7 +27,16 @@ export type SessionPayload = {
 
 const USERS_FILE = path.join(process.cwd(), "data", "users.json");
 const SESSION_COOKIE_NAME = "kfd_cms_session";
-const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || process.env.IP_HASH_SALT || "kfd-cms-session-secret-salt-2026";
+
+export function getSessionSecret(): string {
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  if (!secret || secret.trim().length < 32) {
+    throw new Error(
+      "CMS_AUTH_NOT_CONFIGURED: ADMIN_SESSION_SECRET is missing or insufficient (minimum 32 characters required)."
+    );
+  }
+  return secret.trim();
+}
 
 export function hashPassword(password: string): string {
   const salt = randomBytes(16).toString("hex");
@@ -47,23 +56,26 @@ export function verifyPassword(password: string, stored: string): boolean {
 }
 
 function signSession(data: SessionPayload): string {
+  const secret = getSessionSecret();
   const json = JSON.stringify(data);
   const b64 = Buffer.from(json).toString("base64url");
-  const signature = createHmac("sha256", SESSION_SECRET).update(b64).digest("base64url");
+  const signature = createHmac("sha256", secret).update(b64).digest("base64url");
   return `${b64}.${signature}`;
 }
 
 function verifySession(token: string): SessionPayload | null {
-  const [b64, signature] = token.split(".");
-  if (!b64 || !signature) return null;
-  const expected = createHmac("sha256", SESSION_SECRET).update(b64).digest("base64url");
-  if (!timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return null;
   try {
+    const secret = getSessionSecret();
+    const [b64, signature] = token.split(".");
+    if (!b64 || !signature) return null;
+    const expected = createHmac("sha256", secret).update(b64).digest("base64url");
+    if (!timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return null;
     const json = Buffer.from(b64, "base64url").toString("utf8");
     const payload = JSON.parse(json) as SessionPayload;
     if (Date.now() > payload.expiresAt) return null;
     return payload;
   } catch {
+    // Fail closed if session secret is unconfigured/invalid or token verification fails
     return null;
   }
 }
@@ -71,22 +83,26 @@ function verifySession(token: string): SessionPayload | null {
 export async function getUsers(): Promise<AdminUser[]> {
   await mkdir(path.dirname(USERS_FILE), { recursive: true });
   if (!existsSync(USERS_FILE)) {
-    // Initialize default Owner account (honors production bootstrap environment variables if provided)
-    const initialEmail = process.env.ADMIN_INITIAL_EMAIL || "admin@kitchenflooringdepot.com";
-    const initialPassword = process.env.ADMIN_INITIAL_PASSWORD || "AdminPassword2026!";
-    const initialName = process.env.ADMIN_INITIAL_NAME || "CMS Administrator";
+    // Honors explicit production bootstrap environment variables if provided with strong password
+    const initialEmail = process.env.ADMIN_INITIAL_EMAIL?.trim().toLowerCase();
+    const initialPassword = process.env.ADMIN_INITIAL_PASSWORD?.trim();
+    const initialName = process.env.ADMIN_INITIAL_NAME?.trim() || "CMS Administrator";
 
-    const initialOwner: AdminUser = {
-      id: "owner-initial-01",
-      name: initialName,
-      email: initialEmail.toLowerCase().trim(),
-      passwordHash: hashPassword(initialPassword),
-      role: "Owner",
-      active: true,
-      createdAt: new Date().toISOString(),
-    };
-    await writeFile(USERS_FILE, JSON.stringify([initialOwner], null, 2), "utf8");
-    return [initialOwner];
+    if (initialEmail && initialPassword && initialPassword.length >= 12) {
+      const initialOwner: AdminUser = {
+        id: "owner-initial-01",
+        name: initialName,
+        email: initialEmail,
+        passwordHash: hashPassword(initialPassword),
+        role: "Owner",
+        active: true,
+        createdAt: new Date().toISOString(),
+      };
+      await writeFile(USERS_FILE, JSON.stringify([initialOwner], null, 2), "utf8");
+      return [initialOwner];
+    }
+    // Fail closed: No fallback default password. Admin must use `npm run bootstrap:admin`
+    return [];
   }
   try {
     const raw = await readFile(USERS_FILE, "utf8");
