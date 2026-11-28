@@ -1,11 +1,11 @@
 import { readFile } from "fs/promises";
 import { existsSync } from "fs";
-import path from "path";
 import { Pool } from "pg";
 import type { KnowledgeChunk, RetrievalResult } from "./types";
 import { reindexPublishedContent } from "./indexer";
+import { getKnowledgeChunksPath } from "@/lib/data-dir";
 
-const FALLBACK_FILE_PATH = path.join(process.cwd(), "data", "knowledge-chunks.json");
+const FALLBACK_FILE_PATH = getKnowledgeChunksPath();
 
 function getPgPool(): Pool | null {
   const url = process.env.DATABASE_URL;

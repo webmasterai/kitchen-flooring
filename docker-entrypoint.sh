@@ -13,7 +13,9 @@ if [ -d "/app/content-init" ]; then
   node /app/scripts/sync-initial-content.mjs /app/content-init /app/content
 fi
 
-# 3. Seed initial data templates if missing
+# 3. Seed initial empty CMS metadata files if missing (NEVER overwrite existing data files)
+# Note: assistant-db.json and knowledge-chunks.json are safely initialized at runtime
+# inside /app/data using the schema / published content without bundling local dev data.
 if [ ! -f "/app/data/redirects.json" ]; then
   echo "[]" > /app/data/redirects.json
 fi

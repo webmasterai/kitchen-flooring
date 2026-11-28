@@ -2,6 +2,7 @@ import { randomUUID } from "crypto";
 import { mkdir, writeFile, readdir, readFile } from "fs/promises";
 import { existsSync } from "fs";
 import path from "path";
+import { getDataDir } from "./data-dir";
 import type { QuoteInput } from "./quote-schema";
 
 export type EnquiryStatus = "New" | "In Progress" | "Closed";
@@ -32,7 +33,7 @@ export type EnquiryRecord = {
 };
 
 function dataDir() {
-  return process.env.ENQUIRY_DATA_DIR || path.join(process.cwd(), "data", "enquiries");
+  return process.env.ENQUIRY_DATA_DIR || path.join(/*turbopackIgnore: true*/ getDataDir(), "enquiries");
 }
 
 export async function persistEnquiry(

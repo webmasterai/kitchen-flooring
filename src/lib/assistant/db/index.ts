@@ -28,8 +28,11 @@ import {
   getModelPricingRates,
   ModelPricingRates,
 } from "../pricing";
+import { getAssistantDbPath, getMigrationsDir } from "@/lib/data-dir";
 
-const DB_FILE_PATH = path.join(process.cwd(), "data", "assistant-db.json");
+function getDbFilePath(): string {
+  return getAssistantDbPath();
+}
 
 // Default availability: Mon-Fri 9am-5pm, Sat 10am-4pm in Newington local time
 const DEFAULT_AVAILABILITY: Omit<AvailabilityRecord, "id" | "createdAt">[] = [
@@ -125,8 +128,45 @@ export async function ensurePgInitialized(): Promise<boolean> {
   return pgInitialized;
 }
 
+async function writeDefaultSchema(targetPath: string): Promise<void> {
+  const initialDb: FileDbSchema = {
+    conversations: [],
+    messages: [],
+    enquiryLinks: [],
+    callbacks: [],
+    handoffs: [],
+    availability: DEFAULT_AVAILABILITY.map((a) => ({
+      ...a,
+      id: randomUUID(),
+      createdAt: new Date().toISOString(),
+    })),
+    appointments: [],
+    reviewedFaqs: [],
+  };
+  await writeFile(targetPath, JSON.stringify(initialDb, null, 2), "utf8");
+  console.log(`[Assistant DB] Initialized missing assistant database schema at ${targetPath}.`);
+}
+
 export async function initAssistantDb(): Promise<void> {
-  if (!isPostgresStorageEnabled()) return;
+  const dbPath = getDbFilePath();
+  const dataDir = path.dirname(dbPath);
+
+  // 1. Safely initialize local persistent JSON directory and schema if missing (NEVER overwrite existing data)
+  try {
+    await mkdir(/*turbopackIgnore: true*/ dataDir, { recursive: true });
+    if (!existsSync(/*turbopackIgnore: true*/ dbPath)) {
+      await writeDefaultSchema(dbPath);
+    }
+  } catch (err) {
+    console.warn(`[Assistant DB] Warning initializing local storage directory at ${dataDir}:`, err);
+  }
+
+  // 2. If PostgreSQL storage is NOT enabled, JSON storage initialization is complete
+  if (!isPostgresStorageEnabled()) {
+    return;
+  }
+
+  // 3. PostgreSQL storage initialization
   if (pgInitialized) return;
   if (initPromise) return initPromise;
   if (Date.now() - lastPgAttempt < PG_RETRY_INTERVAL) return;
@@ -138,7 +178,7 @@ export async function initAssistantDb(): Promise<void> {
       try {
         const client = await pool.connect();
         try {
-          const migrationsDir = path.join(process.cwd(), "migrations");
+          const migrationsDir = getMigrationsDir();
           const migrationFiles = [
             "001_assistant_tables.sql",
             "002_knowledge_and_settings.sql",
@@ -146,9 +186,9 @@ export async function initAssistantDb(): Promise<void> {
             "004_usage_and_budget_tracking.sql",
           ];
           for (const file of migrationFiles) {
-            const fullPath = path.join(migrationsDir, file);
-            if (existsSync(fullPath)) {
-              const sql = await readFile(fullPath, "utf8");
+            const fullPath = path.join(/*turbopackIgnore: true*/ migrationsDir, file);
+            if (existsSync(/*turbopackIgnore: true*/ fullPath)) {
+              const sql = await readFile(/*turbopackIgnore: true*/ fullPath, "utf8");
               await client.query(sql);
             }
           }
@@ -166,27 +206,6 @@ export async function initAssistantDb(): Promise<void> {
       } finally {
         initPromise = null;
       }
-    }
-
-    // Fallback to local persistent JSON DB
-    const dataDir = path.dirname(DB_FILE_PATH);
-    await mkdir(dataDir, { recursive: true });
-    if (!existsSync(DB_FILE_PATH)) {
-      const initialDb: FileDbSchema = {
-        conversations: [],
-        messages: [],
-        enquiryLinks: [],
-        callbacks: [],
-        handoffs: [],
-        availability: DEFAULT_AVAILABILITY.map((a) => ({
-          ...a,
-          id: randomUUID(),
-          createdAt: new Date().toISOString(),
-        })),
-        appointments: [],
-        reviewedFaqs: [],
-      };
-      await writeFile(DB_FILE_PATH, JSON.stringify(initialDb, null, 2), "utf8");
     }
   })();
 
@@ -221,8 +240,9 @@ async function withFileLock<T>(fn: () => Promise<T>): Promise<T> {
 async function readFileDb(): Promise<FileDbSchema> {
   assertStorageAvailable();
   await initAssistantDb();
+  const dbPath = getDbFilePath();
   try {
-    const raw = await readFile(DB_FILE_PATH, "utf8");
+    const raw = await readFile(dbPath, "utf8");
     return JSON.parse(raw);
   } catch {
     return {
@@ -240,7 +260,9 @@ async function readFileDb(): Promise<FileDbSchema> {
 
 async function writeFileDb(data: FileDbSchema): Promise<void> {
   assertStorageAvailable();
-  await writeFile(DB_FILE_PATH, JSON.stringify(data, null, 2), "utf8");
+  const dbPath = getDbFilePath();
+  await mkdir(path.dirname(dbPath), { recursive: true });
+  await writeFile(dbPath, JSON.stringify(data, null, 2), "utf8");
 }
 
 export const assistantDb = {
@@ -2240,7 +2262,7 @@ export const assistantDb = {
         databaseConfigured: false,
         postgresReachable: false,
         migrationsApplied: false,
-        activeStorageTarget: "data/assistant-db.json (persistent local store)",
+        activeStorageTarget: `${getDbFilePath()} (persistent local store)`,
         missingItems: ["DATABASE_URL is not configured in local environment"],
       };
     }
@@ -2263,7 +2285,7 @@ export const assistantDb = {
             databaseConfigured: true,
             postgresReachable: testRes.rows.length > 0,
             migrationsApplied,
-            activeStorageTarget: "data/assistant-db.json (persistent local store - cutover pending)",
+            activeStorageTarget: `${getDbFilePath()} (persistent local store - cutover pending)`,
             missingItems: [
               "PostgreSQL connection is healthy, but ASSISTANT_POSTGRES_ENABLED is false to prevent automatic routing to unverified/empty tables.",
             ],
@@ -2300,7 +2322,7 @@ export const assistantDb = {
         databaseConfigured: true,
         postgresReachable: false,
         migrationsApplied: false,
-        activeStorageTarget: "data/assistant-db.json (persistent local store)",
+        activeStorageTarget: `${getDbFilePath()} (persistent local store)`,
         missingItems: [
           `PostgreSQL connection attempt failed: ${(err as Error).message || "Host unreachable"}`,
         ],

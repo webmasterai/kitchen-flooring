@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir } from "fs/promises";
 import { existsSync } from "fs";
 import path from "path";
 import { cookies } from "next/headers";
+import { getDataDir } from "./data-dir";
 
 export type AdminRole = "Owner" | "Admin" | "Editor";
 
@@ -25,7 +26,7 @@ export type SessionPayload = {
   expiresAt: number;
 };
 
-const USERS_FILE = path.join(process.cwd(), "data", "users.json");
+const USERS_FILE = path.join(getDataDir(), "users.json");
 const SESSION_COOKIE_NAME = "kfd_cms_session";
 
 export function getSessionSecret(): string {

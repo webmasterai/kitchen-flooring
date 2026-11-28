@@ -3,6 +3,7 @@ import { readFile } from "fs/promises";
 import { existsSync } from "fs";
 import path from "path";
 import { getCurrentSession } from "@/lib/cms-auth";
+import { getDataDir } from "@/lib/data-dir";
 
 export const runtime = "nodejs";
 
@@ -19,7 +20,7 @@ export async function GET(
 
   // Prevent directory traversal attacks
   const safeId = path.basename(id);
-  const filePath = path.join(process.cwd(), "data", "private-uploads", safeId);
+  const filePath = path.join(getDataDir(), "private-uploads", safeId);
 
   if (!existsSync(filePath)) {
     return NextResponse.json({ ok: false, error: "Photo not found" }, { status: 404 });

@@ -14,8 +14,9 @@ import {
   termsPage,
 } from "@/lib/content";
 import type { KnowledgeChunk, KnowledgeIndexStatus } from "./types";
+import { getKnowledgeChunksPath } from "@/lib/data-dir";
 
-const FALLBACK_FILE_PATH = path.join(process.cwd(), "data", "knowledge-chunks.json");
+const FALLBACK_FILE_PATH = getKnowledgeChunksPath();
 
 function computeHash(content: string): string {
   return createHash("sha256").update(content.trim()).digest("hex").slice(0, 16);

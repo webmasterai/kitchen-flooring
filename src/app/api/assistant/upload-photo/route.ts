@@ -4,6 +4,7 @@ import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { rateLimit } from "@/lib/rate-limit";
 import { clientIp, hashIp } from "@/lib/security";
+import { getDataDir } from "@/lib/data-dir";
 
 export const runtime = "nodejs";
 
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
     const fileId = `${randomUUID()}${fileExt}`;
 
     // Store in private directory (outside public folder for privacy protection)
-    const privateDir = path.join(process.cwd(), "data", "private-uploads");
+    const privateDir = path.join(getDataDir(), "private-uploads");
     await mkdir(privateDir, { recursive: true });
     const targetPath = path.join(privateDir, fileId);
 

@@ -19,6 +19,7 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
+ENV DATA_DIR=/app/data
 ENV ENQUIRY_DATA_DIR=/app/data/enquiries
 
 # Install gosu for safe privilege drop from root entrypoint to nextjs (UID 1001)
@@ -35,7 +36,7 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
-# Keep a pristine copy of published content for initial volume seeding
+# Keep a pristine copy of published content for initial volume seeding (NEVER bundle local data/ or .env*)
 COPY --from=builder /app/content ./content-init
 COPY --from=builder /app/scripts ./scripts
 # SQL migrations must be present at runtime for ensurePgInitialized / db:migrate

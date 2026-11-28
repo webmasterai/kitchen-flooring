@@ -3,6 +3,15 @@ import { getSecurityHeaders } from "./src/lib/security";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  outputFileTracingExcludes: {
+    "*": [
+      "./data/**",
+      "./.env*",
+      "./scratch/**",
+      "./docs/**",
+      "./scripts/**",
+    ],
+  },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],

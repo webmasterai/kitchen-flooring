@@ -3,12 +3,13 @@ import { existsSync } from "fs";
 import path from "path";
 import { revalidatePath } from "next/cache";
 import { safeResolveContent } from "./cms-path-security";
+import { getDataDir } from "./data-dir";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
-const DRAFTS_DIR = path.join(process.cwd(), "data", "drafts");
-const BACKUPS_DIR = path.join(process.cwd(), "data", "backups");
-const AUDIT_FILE = path.join(process.cwd(), "data", "audit.json");
-const REDIRECTS_FILE = path.join(process.cwd(), "data", "redirects.json");
+const DRAFTS_DIR = path.join(getDataDir(), "drafts");
+const BACKUPS_DIR = path.join(getDataDir(), "backups");
+const AUDIT_FILE = path.join(getDataDir(), "audit.json");
+const REDIRECTS_FILE = path.join(getDataDir(), "redirects.json");
 
 export type ContentStatus = {
   hasDraft: boolean;

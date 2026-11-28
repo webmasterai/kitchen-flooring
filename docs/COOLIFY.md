@@ -55,6 +55,7 @@ An unreachable or unauthenticated Coolify target is **not verified**, not assume
 Set in Coolify UI (merge generated secrets file locally; do not commit):
 
 - `NEXT_PUBLIC_SITE_URL=https://<STAGING_HOST>`
+- `DATA_DIR=/app/data`
 - `ENQUIRY_DATA_DIR=/app/data/enquiries`
 - `ASSISTANT_POSTGRES_ENABLED=true`
 - `DATABASE_URL=<staging Postgres>`
