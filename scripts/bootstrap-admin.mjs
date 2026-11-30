@@ -130,7 +130,13 @@ async function main() {
     name = "CMS Administrator";
   }
 
-  const usersFile = path.join(process.cwd(), "data", "users.json");
+  const dataDir =
+    process.env.DATA_DIR && process.env.DATA_DIR.trim()
+      ? path.resolve(process.env.DATA_DIR.trim())
+      : existsSync("/app/data")
+        ? "/app/data"
+        : path.join(process.cwd(), "data");
+  const usersFile = path.join(dataDir, "users.json");
   mkdirSync(path.dirname(usersFile), { recursive: true });
 
   let users = [];
